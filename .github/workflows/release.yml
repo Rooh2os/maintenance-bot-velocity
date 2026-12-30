@@ -60,4 +60,4 @@ jobs:
           files: |
             target/velocity-maintenance-bot-${{ steps.release.outputs.version }}.jar
             LICENSE
-            .env.example
+            config.example.yml

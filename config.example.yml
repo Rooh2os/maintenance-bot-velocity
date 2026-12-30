@@ -1,0 +1,34 @@
+# Velocity Maintenance Bot configuration.
+#
+# After editing this file, validate it with:
+#   /maintenancebot test
+# Then apply changes without restarting the proxy with:
+#   /maintenancebot reload
+#
+# The Discord bot token is a secret. Never commit or share this file.
+
+discord:
+  # Required: bot token from the Discord Developer Portal.
+  token: "REPLACE_WITH_DISCORD_BOT_TOKEN"
+
+  # Required: numeric ID of the only Discord server (guild) allowed to use the bot.
+  guild-id: 0
+
+  # Optional: application ID. Leave 0 to let JDA derive it from the token.
+  application-id: 0
+
+  # Required: at least one role ID or user ID must be listed here.
+  admin-role-ids: []
+  admin-user-ids: []
+
+  # Optional: channel ID for audit embeds. Leave 0 to disable Discord auditing.
+  audit-channel-id: 0
+
+maintenance:
+  # When true, mutating actions are logged and reported but no Velocity command is sent.
+  dry-run: false
+
+  # Paths are relative to the proxy root unless absolute.
+  # Defaults: plugins/maintenance/config.yml and logs/latest.log
+  config-path: "plugins/maintenance/config.yml"
+  log-path: "logs/latest.log"
