@@ -59,5 +59,3 @@ jobs:
           fail_on_unmatched_files: true
           files: |
             target/velocity-maintenance-bot-${{ steps.release.outputs.version }}.jar
-            LICENSE
-            config.example.yml

@@ -138,10 +138,10 @@ mvn package
 The shaded plugin jar is written to:
 
 ```text
-target/velocity-maintenance-bot-1.0.0.jar
+target/velocity-maintenance-bot-1.1.0.jar
 ```
 
-Use this shaded jar; it contains the bundled JDA and SnakeYAML dependencies. Maven Shade also creates `target/original-velocity-maintenance-bot-1.0.0.jar` as a pre-shaded backup without those dependencies. Do not deploy the `original-*.jar` file.
+Use this shaded jar; it contains the bundled JDA and SnakeYAML dependencies. Maven Shade also creates `target/original-velocity-maintenance-bot-1.1.0.jar` as a pre-shaded backup without those dependencies. Do not deploy the `original-*.jar` file.
 
 ## GitHub Releases
 
@@ -149,11 +149,11 @@ The repository includes [`.github/workflows/release.yml`](.github/workflows/rele
 
 1. Runs the unit tests.
 2. Builds the shaded plugin jar.
-3. Creates or updates a GitHub Release named `v<version>` using the `<version>` from `pom.xml`, and uploads the shaded jar, `LICENSE`, and `config.example.yml` as release assets.
+3. Creates or updates a GitHub Release named `v<version>` using the `<version>` from `pom.xml`, and uploads only the shaded plugin jar as a release asset.
 
 To publish a new version:
 
-1. Update `<version>` in `pom.xml`.
+1. Bump the version in `pom.xml`, `src/main/resources/velocity-plugin.json`, the `@Plugin` annotation in `MaintenanceBotPlugin.java`, and any README jar examples.
 2. Commit and push to `main`.
 
 The workflow creates the matching tag/release automatically. The release asset to download and install is `velocity-maintenance-bot-<version>.jar`; the `original-*.jar` is never uploaded.
@@ -161,7 +161,7 @@ The workflow creates the matching tag/release automatically. The release asset t
 ## Install and run
 
 1. Build the jar with `mvn package`.
-2. Copy the shaded `target/velocity-maintenance-bot-1.0.0.jar` into your proxy's `plugins/` directory. Do not copy `original-velocity-maintenance-bot-1.0.0.jar`.
+2. Copy the shaded `target/velocity-maintenance-bot-1.1.0.jar` into your proxy's `plugins/` directory. Do not copy `original-velocity-maintenance-bot-1.1.0.jar`.
 3. Start Velocity once. The plugin creates `plugins/maintenancebot/config.yml` with placeholders and stays disconnected.
 4. Edit `plugins/maintenancebot/config.yml` and set at least `discord.token`, `discord.guild-id`, and one of `discord.admin-role-ids` / `discord.admin-user-ids`.
 5. Run `/maintenancebot test` in the proxy console and fix any `[FAIL]` line.

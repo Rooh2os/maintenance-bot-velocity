@@ -6,7 +6,7 @@
 
   <groupId>dev.maintenancebot</groupId>
   <artifactId>velocity-maintenance-bot</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <packaging>jar</packaging>
   <name>Velocity Maintenance Discord Bot</name>
   <description>Velocity plugin that lets authorized Discord staff check and control the Maintenance plugin.</description>

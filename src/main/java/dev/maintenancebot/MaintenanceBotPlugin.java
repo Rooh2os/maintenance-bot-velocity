@@ -43,7 +43,7 @@ import org.slf4j.Logger;
 @Plugin(
     id = "maintenancebot",
     name = "Velocity Maintenance Bot",
-    version = "1.0.0",
+    version = "1.1.0",
     description = "Lets authorized Discord staff check and control the Velocity Maintenance plugin.",
     authors = {"Velocity Maintenance Bot contributors"})
 public final class MaintenanceBotPlugin {
